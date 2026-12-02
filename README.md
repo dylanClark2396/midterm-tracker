@@ -92,7 +92,7 @@ The site is a Cloudflare Worker that serves the static build (`dist/`) as assets
 
 `.github/workflows/deploy.yml` runs on every push to `main`: validate → build → link check → `wrangler deploy`. It
 needs a `CLOUDFLARE_API_TOKEN` repository secret (a token from the "Edit Cloudflare Workers" template). To deploy by
-hand: `npm run build && npx wrangler deploy`. The workflow also re-checks links weekly. Source URLs that return 404/410 or fail DNS fail the
+hand: `npm run build && npx wrangler deploy`. To re-check every source link, run the workflow by hand (Actions → Run workflow). Source URLs that return 404/410 or fail DNS fail the
 check; sites that block automated requests (401/403/429) are reported as warnings.
 
 ## Corrections
